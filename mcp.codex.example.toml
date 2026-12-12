@@ -1,0 +1,9 @@
+[mcp_servers.image_generation]
+command = 'D:\Dev\Workspace\Codex\image-generation-mcp\.venv\Scripts\python.exe'
+args = [
+  '-m', 'image_generation_mcp',
+  '--config', 'D:\Dev\Workspace\Codex\image-generation-mcp\config.json',
+  '--env-file', 'D:\Dev\Workspace\Codex\image-generation-mcp\.env'
+]
+startup_timeout_sec = 30
+tool_timeout_sec = 300

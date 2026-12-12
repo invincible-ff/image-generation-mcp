@@ -1,0 +1,9 @@
+{
+  "mode": "mock",
+  "models": ["mock-image-v1"],
+  "allowed_sizes": ["1024x1024", "1024x1536", "1536x1024"],
+  "output_dir": "output",
+  "max_images_per_call": 2,
+  "max_images_per_day": 20,
+  "quota_utc_offset_hours": 8
+}

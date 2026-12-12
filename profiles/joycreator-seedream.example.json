@@ -1,0 +1,43 @@
+{
+  "mode": "http",
+  "models": ["${IMAGE_MODEL}"],
+  "allowed_sizes": ["1024x1024", "2048x2048", "2048x1536", "1536x2048"],
+  "output_dir": "output",
+  "max_images_per_call": 2,
+  "max_images_per_day": 20,
+  "provider": {
+    "submit_url": "https://model.jdcloud.com/joycreator/openApi/submitTask",
+    "query_url": "https://model.jdcloud.com/joycreator/openApi/queryTasKResult",
+    "query_method": "POST",
+    "auth_header": "Authorization",
+    "auth_scheme": "Bearer",
+    "api_key_env": "IMAGE_API_KEY",
+    "required_request_fields": ["apiId"],
+    "submit_body": {
+      "apiId": "${IMAGE_API_ID}",
+      "params": {
+        "prompt": "{{prompt}}",
+        "model": "{{model}}",
+        "size": "{{size}}",
+        "taskNum": "{{n}}",
+        "image": "{{reference_images}}"
+      }
+    },
+    "query_body": {"genTaskId": "{{provider_task_id}}"},
+    "image_download_hosts": ["lj-static.jdcloud.com"],
+    "response": {
+      "task_id_paths": ["result.result.genTaskId", "result.genTaskId", "genTaskId"],
+      "status_paths": ["result.result.taskStatus", "result.taskStatus", "taskStatus"],
+      "image_url_paths": [
+        "result.result.taskResults.*.url", "result.taskResults.*.url", "taskResults.*.url",
+        "result.result.taskResults.*.watermarkUrl", "result.taskResults.*.watermarkUrl"
+      ],
+      "image_base64_paths": [],
+      "failure_paths": ["error", "result.error", "result.result.error"],
+      "success_flag_paths": ["success", "result.success", "result.result.success"],
+      "success_values": ["4"],
+      "failure_values": ["2"]
+    }
+  }
+}
+

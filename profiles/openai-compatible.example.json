@@ -1,0 +1,39 @@
+{
+  "mode": "http",
+  "models": [
+    "${IMAGE_MODEL}"
+  ],
+  "allowed_sizes": [
+    "1024x1024",
+    "1024x1536",
+    "1536x1024"
+  ],
+  "output_dir": "output",
+  "max_images_per_call": 2,
+  "max_images_per_day": 20,
+  "provider": {
+    "submit_url": "${IMAGE_API_URL}",
+    "api_key_env": "IMAGE_API_KEY",
+    "auth_header": "Authorization",
+    "auth_scheme": "Bearer",
+    "submit_body": {
+      "model": "{{model}}",
+      "prompt": "{{prompt}}",
+      "size": "{{size}}",
+      "n": "{{n}}"
+    },
+    "image_download_hosts": [],
+    "response": {
+      "image_url_paths": [
+        "data.*.url"
+      ],
+      "image_base64_paths": [
+        "data.*.b64_json"
+      ],
+      "failure_paths": [
+        "error"
+      ]
+    },
+    "compatibility": "openai-images"
+  }
+}
